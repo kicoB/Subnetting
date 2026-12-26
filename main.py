@@ -16,9 +16,9 @@ def Menu():
 
 #identifyCommand function to identify the command entered and return the command and if help was requested via help flag
 def IdentifyCommand(userInput):
+    userInput = userInput.strip().lower() #strip spaces and convert the userinput to lowercase 
     if userInput == "":  #if userInput is empty, return None (no command) and False (no help flag)
         return None, False
-    userInput = userInput.strip().lower() #strip spaces and convert the userinput to lowercase 
     command = userInput.split()[0]
     commandHelp = False
     if len(userInput.split()) > 1 and userInput.split()[1] == "-h": #check 2nd part for help flag
