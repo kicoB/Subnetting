@@ -1,4 +1,4 @@
-# Subnetting
+# IPv4 subnet calculator 
 
 Run with
 `python3 main.py`
