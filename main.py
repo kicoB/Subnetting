@@ -23,7 +23,7 @@ def ConvertBinaryToDecimal(binary):
         if i == "1":
             decimal += 2**power
         elif i != "0":
-            print("Number is not binary!\n")
+            print(f"({i}) is not binary!")
             return False
         power -= 1
     return decimal
@@ -38,20 +38,20 @@ def ConvertDecimalToBinary(decimal):
             decimal = decimal // 2
         return binary
     except:
-        print("Not a number!\n")
+        print(f"({decimal}) is not a number!")
         return False
 
 #convert address function takes a str of an address in binary or decimal, and converts it to the other, returns False or str
 def ConvertAddress(address):
     octates = address.strip().split(".")
-    if len(octates) !=4:
-        print("Invalid address! Insuffiecent octates")
+    if len(octates) != 4:
+        print(f"({len(octates)}) is not a valid number of octates for IPv4!")
         return False
     else:
-        #to check if its binary or decimal
         octateLength = len(octates[0])
         convertedOctates = []
 
+        #checks if decimal value is calid for octate, int or str
         def ValidateConvertedValueForOctate(decimal):
             if decimal == False:
                 return False
@@ -66,36 +66,45 @@ def ConvertAddress(address):
                 
 
         for octate in octates:
+            
             isValid = False
             convertedOctate = ""
-            if(octateLength==8):
+            if(octateLength==8): #binary octates always 8 digits
                 convertedOctate = str(ConvertBinaryToDecimal(octate))
                 isValid = ValidateConvertedValueForOctate(convertedOctate)
-            else:
+            else: #decimal octates are 0-3 digits, any more will make ValidateConvertedValueForOctate return False
                 isValid = ValidateConvertedValueForOctate(octate)
                 convertedOctate = ConvertDecimalToBinary(octate)
-                for i in range(8-len(convertedOctate)):
-                    convertedOctate = "0"+convertedOctate
+
+                if isValid:
+                    #values smaller than 128 have missing 0's in binary (they need to be 8 digits long, with 0's at the top) 
+                    for i in range(8-len(convertedOctate)):
+                        convertedOctate = "0" + convertedOctate
 
             if isValid:
                 convertedOctates.append(convertedOctate)
             else:
-                print("Not a valid octate value!\n")
+                print(f"({octate}) is not a valid octate value!")
                 return False
 
+    #join converted octates in array with "."
     return ".".join(convertedOctates)
 
 #convert function to convert IP between decimal and binary
 def Convert(commandHelp=False):
     if commandHelp:
-        print("Usage:\n>convert")
-        print(">Enter address: <address>")
-        print("'Address can be either decimal or binary, convert auto-detects")
+        print("Usage:\n> convert\n")
+        print("Enter address:\n> <address>")
+        print("         \\_ 'Address can be either decimal or binary, convert auto-detects'\n")
         return
-    address = input("Enter address: ")
-    convertedAddress = (ConvertAddress(address))
-    print(address)
-    print(convertedAddress)
+
+    userAddress = input("Enter address:\n> ")
+    print()
+    convertedAddress = (ConvertAddress(userAddress))
+    if convertedAddress:
+        print(f"Converted address:\n{convertedAddress}\n")
+    else:
+        print(f"Address ({userAddress}) is invalid!\n")
 
 #identifyCommand function to identify the command entered and return the command and if help was requested via help flag
 def IdentifyCommand(userInput):
@@ -110,21 +119,27 @@ def IdentifyCommand(userInput):
 
 #executeCommand function to execute the command entered by the user
 def ExecuteCommand(command, commandHelp):
+    commandsWithHelpFlag = ["convert"]
+    if command not in commandsWithHelpFlag and commandHelp:
+        print("No help menu for this command\n")
+        return
+
     if command is None:
         print("No command entered. Type 'menu' to see available commands.\n")
     elif command == "menu":
         Menu()
     elif command == "exit":
         Exit()
+    elif command == "convert":
+        Convert(commandHelp)
     else:
         print(f"Unknown command: {command}. Type 'menu' to see available commands.\n")
 
 
 #main loop
-print("Enter 'menu' to see available commands.\nEnter 'exit' to quit.")
-# while running:
-#     userInput = input("Enter command: ")
-#     command, commandHelp = IdentifyCommand(userInput)
-#     ExecuteCommand(command, commandHelp)
-
-Convert()
+print("Enter 'menu' to see available commands.\nEnter 'exit' to quit.\n")
+while running:
+    userInput = input("> ")
+    print()
+    command, commandHelp = IdentifyCommand(userInput)
+    ExecuteCommand(command, commandHelp)
