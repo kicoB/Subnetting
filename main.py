@@ -41,14 +41,8 @@ def ConvertDecimalToBinary(decimal):
         print("Not a number!\n")
         return False
 
-#convert function to convert IP between decimal and binary
-def Convert(commandHelp=False):
-    if commandHelp:
-        print("Usage:\n>convert")
-        print(">Enter address: <address>")
-        print("'Address can be either decimal or binary, convert auto-detects")
-        return
-    address = input("Enter address: ")
+#convert address function takes a str of an address in binary or decimal, and converts it to the other, returns False or str
+def ConvertAddress(address):
     octates = address.strip().split(".")
     if len(octates) !=4:
         print("Invalid address! Insuffiecent octates")
@@ -87,9 +81,19 @@ def Convert(commandHelp=False):
                 print("Not a valid octate value!\n")
                 return False
 
-        
-        print(octates)        
-        print(convertedOctates)
+    return ".".join(convertedOctates)
+
+#convert function to convert IP between decimal and binary
+def Convert(commandHelp=False):
+    if commandHelp:
+        print("Usage:\n>convert")
+        print(">Enter address: <address>")
+        print("'Address can be either decimal or binary, convert auto-detects")
+        return
+    address = input("Enter address: ")
+    convertedAddress = (ConvertAddress(address))
+    print(address)
+    print(convertedAddress)
 
 #identifyCommand function to identify the command entered and return the command and if help was requested via help flag
 def IdentifyCommand(userInput):
