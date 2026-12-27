@@ -16,7 +16,6 @@ def Menu():
 
 
 def ConvertBinaryToDecimal(binary):
-    binary = str(binary)
     power = len(binary)-1
     num = 0
     for i in binary:
@@ -24,13 +23,24 @@ def ConvertBinaryToDecimal(binary):
             num += 2**power
         elif i != "0":
             print("Number is not binary!\n")
-            return 0
+            return False
         power -= 1
     return num
 
+
 def ValidateOctate(octate):
+    num = False
     if len(octate) == 8:
-        return
+        num = ConvertBinaryToDecimal(octate)
+    else:
+        try:
+            num = int(octate)
+            if num > 255:
+                num = False
+        except:
+            num = False
+    return num
+
 #convert function to convert IP between decimal and binary
 def Convert(commandHelp):
     if commandHelp:
@@ -73,4 +83,6 @@ print("Enter 'menu' to see available commands.\nEnter 'exit' to quit.")
 #     userInput = input("Enter command: ")
 #     command, commandHelp = IdentifyCommand(userInput)
 #     ExecuteCommand(command, commandHelp)
-print(ConvertBinaryToDecimal(11111111))
+
+#print(ConvertBinaryToDecimal("1111a11"))
+print(ValidateOctate("7a897"))
