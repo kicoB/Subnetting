@@ -14,6 +14,36 @@ def Menu():
     print("2. exit - Exit program")
     print("3. convert - Converts IP between decimal and binary\n")
 
+
+def ConvertBinaryToDecimal(binary):
+    binary = str(binary)
+    power = len(binary)-1
+    num = 0
+    for i in binary:
+        if i == "1":
+            num += 2**power
+        elif i != "0":
+            print("Number is not binary!\n")
+            return 0
+        power -= 1
+    return num
+
+def ValidateOctate(octate):
+    if len(octate) == 8:
+        return
+#convert function to convert IP between decimal and binary
+def Convert(commandHelp):
+    if commandHelp:
+        print("Usage:\n>convert")
+        print(">Enter address: <address>")
+        print("'Address can be either decimal or binary, convert auto-detects")
+        return
+    address = input("Enter address: ")
+    octates = address.split(".")
+    if len(octates) !=4:
+        print("Invalid address! Insuffiecent octates")
+    
+
 #identifyCommand function to identify the command entered and return the command and if help was requested via help flag
 def IdentifyCommand(userInput):
     userInput = userInput.strip().lower() #strip spaces and convert the userinput to lowercase 
@@ -39,7 +69,8 @@ def ExecuteCommand(command, commandHelp):
 
 #main loop
 print("Enter 'menu' to see available commands.\nEnter 'exit' to quit.")
-while running:
-    userInput = input("Enter command: ")
-    command, commandHelp = IdentifyCommand(userInput)
-    ExecuteCommand(command, commandHelp)
+# while running:
+#     userInput = input("Enter command: ")
+#     command, commandHelp = IdentifyCommand(userInput)
+#     ExecuteCommand(command, commandHelp)
+print(ConvertBinaryToDecimal(11111111))
