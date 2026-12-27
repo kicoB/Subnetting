@@ -41,7 +41,6 @@ def ConvertDecimalToBinary(decimal):
         print("Not a number!\n")
         return False
 
-
 #convert function to convert IP between decimal and binary
 def Convert(commandHelp=False):
     if commandHelp:
@@ -53,35 +52,44 @@ def Convert(commandHelp=False):
     octates = address.strip().split(".")
     if len(octates) !=4:
         print("Invalid address! Insuffiecent octates")
-        return
+        return False
     else:
         #to check if its binary or decimal
         octateLength = len(octates[0])
-        converted = ""
+        convertedOctates = []
 
-        if octateLength == 8:
-            for octate in octates:
-                decimal = ConvertBinaryToDecimal(octate)
-                if decimal = False:
-                    return
-                if decimal > 255:
-                    print("Not a valid octate value!\n")
-                    return
-                else converted += str(decimal) + "."
-
-        elif octateLength <=3:
-            for octate in octates:
-                binary = ConvertDecimalToBinary(octate)
-                if binary == False:
-                    return
-                if int(octate) > 255:
-                    print("Not a valid octate value!\n")
-                    return
+        def ValidateConvertedValueForOctate(decimal):
+            if decimal == False:
+                return False
+            try:
+                decimal = int(decimal)
+                if(decimal >= 0 and decimal < 256):
+                    return True
                 else:
-                    converted += str(binary) + "."
+                    return False
+            except:
+                return False
+                
+
+        for octate in octates:
+            isValid = False
+            convertedOctate = ""
+            if(octateLength==8):
+                convertedOctate = str(ConvertBinaryToDecimal(octate))
+                isValid = ValidateConvertedValueForOctate(convertedOctate)
+            else:
+                isValid = ValidateConvertedValueForOctate(octate)
+                convertedOctate = ConvertDecimalToBinary(octate)
+
+            if isValid:
+                convertedOctates.append(convertedOctate)
+            else:
+                print("Not a valid octate value!\n")
+                return False
+
         
-        
-        print(converted)
+        print(octates)        
+        print(convertedOctates)
 
 #identifyCommand function to identify the command entered and return the command and if help was requested via help flag
 def IdentifyCommand(userInput):
@@ -113,6 +121,4 @@ print("Enter 'menu' to see available commands.\nEnter 'exit' to quit.")
 #     command, commandHelp = IdentifyCommand(userInput)
 #     ExecuteCommand(command, commandHelp)
 
-#print(ConvertBinaryToDecimal("1111a11"))
-#print(ValidateOctate("7a897"))
 Convert()
