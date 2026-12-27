@@ -74,6 +74,8 @@ def ConvertAddress(address):
             else:
                 isValid = ValidateConvertedValueForOctate(octate)
                 convertedOctate = ConvertDecimalToBinary(octate)
+                for i in range(8-len(convertedOctate)):
+                    convertedOctate = "0"+convertedOctate
 
             if isValid:
                 convertedOctates.append(convertedOctate)
